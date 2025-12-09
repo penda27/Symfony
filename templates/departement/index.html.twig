@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Départements{% endblock %}
+
+{% block body %}
+    <h1>Liste des Départements</h1>
+
+    {% if departements is empty %}
+        <p>Aucun département trouvé.</p>
+    {% else %}
+        {# Début de la structure du tableau Tailwind CSS #}
+        <table class="w-full divide-y divide-gray-200 shadow-md rounded-lg">
+            <thead>
+                <tr class="bg-gray-50">
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nom</th>
+                    
+                    {# 1. AJOUT DE L'EN-TÊTE STATUT #}
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Statut</th>
+                    
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                {% for departement in departements %}
+                    <tr class="hover:bg-gray-100">
+                        {# Affichage de l'ID du département #}
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ departement.id }}</td>
+                        
+                        {# Affichage du Nom du département #}
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ departement.name }}</td>
+                        
+                        {# 2. AJOUT DE LA CELLULE STATUT #}
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            {# 3. LOGIQUE D'AFFICHAGE DU STATUT AVEC STYLES TAILWIND #}
+                            {% if departement.isActive %}
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                    Actif
+                                </span>
+                            {% else %}
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                                    Archiver
+                                </span>
+                            {% endif %}
+                        </td>
+                        
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+{% endblock %}
